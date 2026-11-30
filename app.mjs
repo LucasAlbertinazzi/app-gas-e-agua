@@ -100,10 +100,56 @@ function updateCart(id, delta) {
   renderCart();
 }
 
-const steps = ["catalogo-app", "checkout-step", "review-step", "success-step"];
+const purchaseSteps = ["catalogo-app", "checkout-step", "review-step", "success-step"];
+const purchaseHeadings = {
+  "catalogo-app": "app-catalog-heading",
+  "checkout-step": "checkout-title",
+  "review-step": "review-title",
+  "success-step": "success-title",
+};
+let currentPurchaseStep = purchaseSteps[0];
+
 function showStep(id, heading) {
-  for (const step of steps) byId(step).hidden = step !== id;
-  if (heading) byId(heading).focus({ preventScroll: true });
+  const history = id === "app-history";
+  if (!history) currentPurchaseStep = id;
+
+  for (const step of purchaseSteps) byId(step).hidden = step !== id;
+  byId("app-history").hidden = !history;
+  byId("app-nav-shop").setAttribute("aria-pressed", String(!history));
+  byId("app-nav-history").setAttribute("aria-pressed", String(history));
+
+  const progress = byId("checkout-progress");
+  const index = purchaseSteps.indexOf(id) - 1;
+  progress.hidden = index < 0;
+  for (const step of progress.children) {
+    const position = Number(step.dataset.checkoutIndex);
+    step.classList.toggle("step-done", index > position);
+    if (position === index) step.setAttribute("aria-current", "step");
+    else step.removeAttribute("aria-current");
+  }
+
+  if (history) renderAppHistory();
+  if (heading) {
+    const title = byId(heading);
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: "nearest" });
+  }
+}
+
+function openAppHistory(event) {
+  showStep("app-history", event.currentTarget.id === "open-tracking-from-panel" ? undefined : "app-history-title");
+}
+
+byId("start-app-demo").addEventListener("click", () => {
+  showStep("catalogo-app", "app-catalog-heading");
+  byId("catalogo-app").closest(".phone-shell").scrollIntoView({ block: "start" });
+});
+byId("app-nav-shop").addEventListener("click", () => {
+  const destination = currentPurchaseStep === "success-step" ? "catalogo-app" : currentPurchaseStep;
+  showStep(destination, purchaseHeadings[destination]);
+});
+for (const id of ["app-nav-history", "follow-order", "open-tracking-from-panel"]) {
+  byId(id).addEventListener("click", openAppHistory);
 }
 
 byId("go-checkout").addEventListener("click", () => showStep("checkout-step", "checkout-title"));
@@ -122,6 +168,74 @@ byId("fill-example").addEventListener("click", () => {
   byId("checkout-error").hidden = true;
 });
 
+function itemRows(items, withPhoto = false) {
+  return items.map((item) => {
+    const row = element("li");
+    if (withPhoto) row.append(photo(item));
+    const description = element("span");
+    description.append(
+      element("strong", `${item.name} (${item.size})`),
+      element("small", `${item.quantity} × ${money(item.cents)}`),
+    );
+    row.append(description, element("strong", money(item.subtotal)));
+    return row;
+  });
+}
+
+function renderReview(order) {
+  byId("review-items").replaceChildren(...itemRows(order.items, true));
+  byId("review-total").textContent = money(order.total);
+  byId("review-delivery").replaceChildren(
+    element("strong", "Entrega"),
+    element("span", order.name),
+    element("span", `${order.address} · ${order.region}`),
+    element("span", `Pagamento: ${order.payment}`),
+  );
+  byId("order-message").textContent = orderMessage(order);
+  byId("review-message-details").open = false;
+}
+
+const deliveryStages = statuses.filter((status) => status !== "Cancelado");
+function orderTimeline(currentStatus) {
+  if (currentStatus === "Cancelado") {
+    return element("p", "A entrega deste pedido foi cancelada na demonstração.", "tracking-canceled");
+  }
+  const timeline = element("ol", undefined, "order-timeline");
+  timeline.setAttribute("aria-label", "Andamento da entrega");
+  const current = deliveryStages.indexOf(currentStatus);
+  for (const [index, status] of deliveryStages.entries()) {
+    const stage = element("li");
+    const dot = element("span", index < current ? "✓" : String(index + 1), "tracking-dot");
+    dot.setAttribute("aria-hidden", "true");
+    if (index < current) stage.classList.add("stage-done");
+    if (index === current) stage.setAttribute("aria-current", "step");
+    stage.append(dot, element("span", status));
+    timeline.append(stage);
+  }
+  return timeline;
+}
+
+function historyOrder(order) {
+  const card = element("article", undefined, "history-order");
+  const header = element("div", undefined, "history-order-header");
+  const status = element("span", order.status, "history-status");
+  status.dataset.status = order.status;
+  header.append(element("h4", `Pedido #${order.id}`), status);
+  const list = element("ul", undefined, "phone-items");
+  list.append(...itemRows(order.items));
+  list.setAttribute("aria-label", "Itens do pedido");
+  const total = element("div", undefined, "phone-total");
+  total.append(element("strong", "Total"), element("strong", money(order.total)));
+  card.append(header, orderTimeline(order.status), list, total);
+  return card;
+}
+
+function renderAppHistory() {
+  const orders = store.listPlaced();
+  byId("app-history-empty").hidden = orders.length > 0;
+  byId("app-history-list").replaceChildren(...orders.map(historyOrder));
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const error = byId("checkout-error");
@@ -133,7 +247,7 @@ form.addEventListener("submit", (event) => {
     error.hidden = false;
     return;
   }
-  byId("order-message").textContent = orderMessage(review);
+  renderReview(review);
   showStep("review-step", "review-title");
 });
 
@@ -189,6 +303,7 @@ function orderRow(order) {
   select.dataset.status = order.status;
   select.addEventListener("change", () => {
     if (!store.changeStatus(order.id, select.value)) return;
+    if (!byId("app-history").hidden) renderAppHistory();
     renderOrders();
     (byId(select.id) ?? byId("status-filter")).focus({ preventScroll: true });
   });
@@ -204,6 +319,7 @@ function renderOrders() {
   const highlight = byId("highlight-order");
   const recent = orders.find((order) => order.id === recentOrderId);
   highlight.hidden = !recent;
+  byId("open-tracking-from-panel").hidden = !recent;
   highlight.textContent = recent ? `Pedido da demonstração #${recent.id} · ${recent.status}` : "";
   byId("orders-empty").hidden = orders.length !== 0;
 }

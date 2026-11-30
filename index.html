@@ -50,22 +50,30 @@
       <div class="wrap app-layout">
         <div class="app-copy">
           <span class="section-label">Android e iOS</span>
-          <h2 id="app-title">Do catálogo ao pedido</h2>
-          <p>Escolha gás ou água, confira o total e veja como o pedido chega à equipe de atendimento.</p>
+          <h2 id="app-title">Pedir gás e água pelo celular</h2>
+          <p>Experimente a jornada do cliente, da escolha do produto ao acompanhamento da entrega.</p>
+          <button id="start-app-demo" class="button button-outline app-start" type="button">Experimentar o aplicativo <span data-icon="arrow" aria-hidden="true"></span></button>
           <ul class="feature-list">
-            <li><span data-icon="box" aria-hidden="true"></span><span><strong>Produtos e quantidades</strong><small>O total acompanha cada alteração no carrinho.</small></span></li>
-            <li><span data-icon="map" aria-hidden="true"></span><span><strong>Dados de entrega</strong><small>Nome, endereço, bairro e forma de pagamento.</small></span></li>
-            <li><span data-icon="message" aria-hidden="true"></span><span><strong>Resumo para WhatsApp</strong><small>O envio é simulado aqui e gera um pedido no painel.</small></span></li>
+            <li><span data-icon="box" aria-hidden="true"></span><span><strong>Monte o carrinho</strong><small>Escolha gás ou água e veja o total atualizar.</small></span></li>
+            <li><span data-icon="map" aria-hidden="true"></span><span><strong>Confira os dados de entrega</strong><small>Preencha um exemplo, escolha o pagamento e revise o pedido.</small></span></li>
+            <li><span data-icon="message" aria-hidden="true"></span><span><strong>Simule o envio e acompanhe</strong><small>Abra Meus pedidos para acompanhar o status atualizado no painel.</small></span></li>
           </ul>
         </div>
         <div class="phone-shell">
-          <div class="phone-header"><span class="brand-mark" data-icon="brand" aria-hidden="true"></span><strong>App Gás e Agua</strong><span data-icon="bag" aria-hidden="true"></span></div>
+          <div class="phone-header"><span class="brand-mark" data-icon="brand" aria-hidden="true"></span><strong>App Gás e Agua</strong><span class="phone-preview-label">Demonstração</span></div>
           <div class="phone-screen">
+            <ol class="checkout-progress" id="checkout-progress" aria-label="Etapas do pedido" hidden>
+              <li data-checkout-index="0"><span aria-hidden="true">1</span>Entrega</li>
+              <li data-checkout-index="1"><span aria-hidden="true">2</span>Revisão</li>
+              <li data-checkout-index="2"><span aria-hidden="true">3</span>Confirmação</li>
+            </ol>
             <div id="catalogo-app">
-              <div class="delivery-note"><span data-icon="map" aria-hidden="true"></span> Entrega local <span>Prévia do app</span></div>
+              <div class="phone-hero">
+                <div><strong>Gás e água para sua casa.</strong><span>Consulte o catálogo de exemplo.</span></div>
+                <img src="./assets/produtos.webp" alt="" width="1448" height="1086" loading="lazy">
+              </div>
               <div class="phone-content">
-                <h3>Comprar agora</h3>
-                <p>Escolha o que você precisa.</p>
+                <h3 id="app-catalog-heading" tabindex="-1">Comprar agora</h3>
                 <div id="app-products" class="app-products"></div>
                 <button id="go-checkout" class="button checkout-button" type="button" disabled><span>Revisar pedido</span><strong id="cart-total" aria-live="polite">R$ 0,00</strong></button>
               </div>
@@ -86,18 +94,40 @@
             <div id="review-step" class="phone-content" hidden>
               <button class="text-button" type="button" id="edit-order">← Editar dados</button>
               <h3 id="review-title" tabindex="-1">Resumo do pedido</h3>
-              <pre id="order-message" class="message-preview"></pre>
-              <button class="button stretch" id="submit-order" type="button">Simular envio pelo WhatsApp</button>
+              <div class="review-card">
+                <ul id="review-items" class="phone-items"></ul>
+                <div class="phone-total"><strong>Total do pedido</strong><strong id="review-total"></strong></div>
+              </div>
+              <div id="review-delivery" class="review-delivery"></div>
+              <details id="review-message-details" class="review-message">
+                <summary><span data-icon="message" aria-hidden="true"></span> Prévia da mensagem</summary>
+                <pre id="order-message" class="message-preview"></pre>
+              </details>
+              <button class="button stretch phone-accent" id="submit-order" type="button">Simular envio pelo WhatsApp</button>
             </div>
             <div id="success-step" class="phone-content success" hidden>
               <span class="icon-surface" data-icon="check" aria-hidden="true"></span>
               <h3 id="success-title" tabindex="-1">Pedido registrado</h3>
               <p id="success-copy"></p>
-              <a href="#painel" class="button stretch">Encontrar no painel</a>
+              <button id="follow-order" class="button stretch phone-accent" type="button">Acompanhar meu pedido</button>
+              <a href="#painel" class="button button-outline stretch">Encontrar no painel</a>
               <button type="button" data-back-to-catalog class="text-button">Fazer outro pedido</button>
             </div>
+            <section id="app-history" class="phone-content" aria-labelledby="app-history-title" hidden>
+              <h3 id="app-history-title" tabindex="-1">Meus pedidos</h3>
+              <p>Acompanhe os pedidos feitos nesta sessão.</p>
+              <div id="app-history-empty" class="app-history-empty">
+                <span class="icon-surface" data-icon="bag" aria-hidden="true"></span>
+                <strong>Você ainda não fez um pedido.</strong>
+                <button type="button" class="button button-outline" data-back-to-catalog>Ver catálogo</button>
+              </div>
+              <div id="app-history-list" class="app-history-list"></div>
+            </section>
           </div>
-          <div class="phone-footer"><span data-icon="bag" aria-hidden="true"></span> Catálogo e pedidos</div>
+          <div class="phone-footer" role="group" aria-label="Navegação do aplicativo">
+            <button type="button" id="app-nav-shop" aria-pressed="true"><span data-icon="bag" aria-hidden="true"></span> Comprar</button>
+            <button type="button" id="app-nav-history" aria-pressed="false" aria-controls="app-history"><span data-icon="receipt" aria-hidden="true"></span> Meus pedidos</button>
+          </div>
         </div>
       </div>
     </section>
@@ -115,6 +145,7 @@
             <div id="admin-metrics" class="metrics" aria-label="Totais dos pedidos"></div>
             <div class="orders-head"><h3>Pedidos de entrega</h3><label>Status <select id="status-filter"><option value="">Todos</option></select></label></div>
             <p id="highlight-order" class="highlight" role="status" hidden></p>
+            <a id="open-tracking-from-panel" class="text-button panel-tracking" href="#app" hidden>Acompanhar no app</a>
             <div class="table-wrap">
               <table class="orders-table">
                 <caption class="sr-only">Pedidos de demonstração e respectivos status</caption>

@@ -91,15 +91,20 @@ export function createDemoStore() {
     seedOrder(1046, "Cliente Demo 01", regions[2], { gas: 1, agua: 1 }, "Entregue"),
   ];
   const submitted = new WeakMap();
+  const placedIds = new Set();
   let nextId = 1049;
   return {
     list(status = "") {
       return orders.filter((order) => !status || order.status === status).map((order) => ({ ...order }));
     },
+    listPlaced() {
+      return orders.filter((order) => placedIds.has(order.id)).map((order) => ({ ...order }));
+    },
     submit(review) {
       if (submitted.has(review)) return { ...submitted.get(review) };
       const order = { ...review, id: nextId++, status: "Recebido" };
       submitted.set(review, order);
+      placedIds.add(order.id);
       orders.unshift(order);
       return { ...order };
     },
