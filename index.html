@@ -123,10 +123,33 @@
               </div>
               <div id="app-history-list" class="app-history-list"></div>
             </section>
+            <section class="phone-content staff-app" id="staff-app" aria-labelledby="staff-title" hidden>
+              <h3 id="staff-title" tabindex="-1">Área do funcionário</h3>
+              <form id="staff-login" class="staff-login">
+                <p>Use uma conta fictícia criada no painel ou preencha o acesso de exemplo.</p>
+                <div class="form-field"><label for="staff-username">Usuário</label><input id="staff-username" name="username" required maxlength="30" autocapitalize="none" autocomplete="off"></div>
+                <div class="form-field"><label for="staff-password">Senha de demonstração</label><input id="staff-password" name="password" type="password" required maxlength="40" autocomplete="off"></div>
+                <div class="form-buttons">
+                  <button class="text-button" id="staff-sample" type="button">Preencher acesso demo</button>
+                  <button class="button phone-accent" type="submit">Entrar</button>
+                </div>
+                <p id="staff-login-error" role="alert" class="error" hidden></p>
+              </form>
+              <div class="staff-agenda" id="staff-agenda" hidden>
+                <div class="staff-agenda-head">
+                  <div><strong id="staff-name"></strong><p>Agenda de entregas</p></div>
+                  <button class="text-button" id="staff-logout" type="button">Sair</button>
+                </div>
+                <div class="form-field"><label for="staff-day">Data da agenda</label><input id="staff-day" type="date" required></div>
+                <p class="staff-notice" id="staff-action-message" role="status" hidden></p>
+                <div class="staff-stop-list" id="staff-stops"></div>
+              </div>
+            </section>
           </div>
           <div class="phone-footer" role="group" aria-label="Navegação do aplicativo">
             <button type="button" id="app-nav-shop" aria-pressed="true"><span data-icon="bag" aria-hidden="true"></span> Comprar</button>
             <button type="button" id="app-nav-history" aria-pressed="false" aria-controls="app-history"><span data-icon="receipt" aria-hidden="true"></span> Meus pedidos</button>
+            <button type="button" id="app-nav-staff" aria-pressed="false" aria-controls="staff-app"><span data-icon="truck" aria-hidden="true"></span> Funcionário</button>
           </div>
         </div>
       </div>
@@ -139,6 +162,7 @@
           <strong><span data-icon="grid" aria-hidden="true"></span> Operação</strong>
           <button type="button" data-admin-view="orders" aria-pressed="true"><span data-icon="bag" aria-hidden="true"></span> Pedidos</button>
           <button type="button" data-admin-view="catalog" aria-pressed="false"><span data-icon="box" aria-hidden="true"></span> Catálogo</button>
+          <button type="button" data-admin-view="staff" aria-pressed="false"><span data-icon="truck" aria-hidden="true"></span> Equipe e rotas</button>
         </aside>
         <div class="admin-main">
           <div id="orders-view">
@@ -159,6 +183,43 @@
             <h3>Catálogo de produtos</h3>
             <p>Itens disponíveis nesta demonstração.</p>
             <ul id="admin-products" class="admin-products"></ul>
+          </div>
+          <div id="admin-staff-view" hidden>
+            <h3>Equipe e rotas</h3>
+            <p>Crie acessos fictícios e defina quem fará cada entrega.</p>
+            <div class="dispatch-grid">
+              <section class="dispatch-card" aria-labelledby="staff-create-title">
+                <h4 id="staff-create-title">Funcionários</h4>
+                <form id="create-staff-form" class="dispatch-form">
+                  <div class="form-field"><label for="new-staff-name">Nome fictício</label><input id="new-staff-name" name="name" required minlength="2" maxlength="50"></div>
+                  <div class="form-field"><label for="new-staff-user">Usuário do funcionário</label><input id="new-staff-user" name="username" required minlength="3" maxlength="30" autocapitalize="none" autocomplete="off"></div>
+                  <div class="form-field"><label for="new-staff-password">Senha fictícia</label><input id="new-staff-password" name="password" type="password" required minlength="6" maxlength="40" autocomplete="new-password"></div>
+                  <button class="button" type="submit">Criar funcionário</button>
+                  <p id="create-staff-message" role="status" hidden></p>
+                </form>
+                <ul class="dispatch-list" id="dispatch-employees"></ul>
+              </section>
+              <section class="dispatch-card" aria-labelledby="assign-order-title">
+                <h4 id="assign-order-title">Atribuir entrega</h4>
+                <form id="assign-order-form" class="dispatch-form">
+                  <div class="form-field"><label for="assign-order">Pedido em aberto</label><select id="assign-order" name="order" required></select></div>
+                  <div class="form-field"><label for="assign-employee">Funcionário da rota</label><select id="assign-employee" name="username" required></select></div>
+                  <div class="dispatch-inline">
+                    <div class="form-field"><label for="assign-day">Data da entrega</label><input id="assign-day" name="day" type="date" required></div>
+                    <div class="form-field"><label for="assign-position">Ordem da parada</label><input id="assign-position" name="position" type="number" min="1" max="99" step="1" required></div>
+                  </div>
+                  <button class="button" type="submit">Salvar atribuição</button>
+                  <p id="assign-order-message" role="status" hidden></p>
+                </form>
+              </section>
+            </div>
+            <section class="dispatch-routes" aria-labelledby="dispatch-routes-title">
+              <div class="dispatch-routes-head">
+                <h4 id="dispatch-routes-title">Entregas da data</h4>
+                <div class="form-field"><label for="dispatch-day">Data da rota</label><input id="dispatch-day" type="date" required></div>
+              </div>
+              <ol class="dispatch-list" id="dispatch-routes"></ol>
+            </section>
           </div>
         </div>
       </div>

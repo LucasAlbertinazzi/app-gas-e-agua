@@ -4,6 +4,7 @@ import {
 } from "./demo.mjs";
 
 import { renderIcons } from "./icons.mjs";
+import { mountDeliveryPreview } from "./delivery-ui.mjs";
 
 const byId = (id) => document.getElementById(id);
 function element(tag, text, className) {
@@ -111,12 +112,15 @@ let currentPurchaseStep = purchaseSteps[0];
 
 function showStep(id, heading) {
   const history = id === "app-history";
-  if (!history) currentPurchaseStep = id;
+  const staff = id === "staff-app";
+  if (!history && !staff) currentPurchaseStep = id;
 
   for (const step of purchaseSteps) byId(step).hidden = step !== id;
   byId("app-history").hidden = !history;
-  byId("app-nav-shop").setAttribute("aria-pressed", String(!history));
+  byId("staff-app").hidden = !staff;
+  byId("app-nav-shop").setAttribute("aria-pressed", String(!history && !staff));
   byId("app-nav-history").setAttribute("aria-pressed", String(history));
+  byId("app-nav-staff").setAttribute("aria-pressed", String(staff));
 
   const progress = byId("checkout-progress");
   const index = purchaseSteps.indexOf(id) - 1;
@@ -129,6 +133,7 @@ function showStep(id, heading) {
   }
 
   if (history) renderAppHistory();
+  if (staff) deliveryPreview.renderStaff();
   if (heading) {
     const title = byId(heading);
     title.focus({ preventScroll: true });
@@ -152,6 +157,7 @@ for (const id of ["app-nav-history", "follow-order", "open-tracking-from-panel"]
   byId(id).addEventListener("click", openAppHistory);
 }
 
+byId("app-nav-staff").addEventListener("click", () => showStep("staff-app", "staff-title"));
 byId("go-checkout").addEventListener("click", () => showStep("checkout-step", "checkout-title"));
 for (const button of document.querySelectorAll("[data-back-to-catalog]")) {
   button.addEventListener("click", () => {
@@ -304,6 +310,7 @@ function orderRow(order) {
   select.addEventListener("change", () => {
     if (!store.changeStatus(order.id, select.value)) return;
     if (!byId("app-history").hidden) renderAppHistory();
+    if (!byId("staff-app").hidden) deliveryPreview.renderStaff();
     renderOrders();
     (byId(select.id) ?? byId("status-filter")).focus({ preventScroll: true });
   });
@@ -328,6 +335,8 @@ const adminButtons = document.querySelectorAll("[data-admin-view]");
 function selectAdminView(view) {
   byId("orders-view").hidden = view !== "orders";
   byId("admin-catalog-view").hidden = view !== "catalog";
+  byId("admin-staff-view").hidden = view !== "staff";
+  if (view === "staff") deliveryPreview.renderDispatch();
   for (const button of adminButtons) button.setAttribute("aria-pressed", String(button.dataset.adminView === view));
 }
 for (const button of adminButtons) {
@@ -351,6 +360,11 @@ function showManagement(index) {
   list.append(...module.examples.map((example) => element("li", example)));
   byId("management-detail").replaceChildren(element("h3", module.title), element("p", module.summary), list);
 }
+
+const deliveryPreview = mountDeliveryPreview(store, element, () => {
+  renderOrders();
+  if (!byId("app-history").hidden) renderAppHistory();
+});
 
 appendOptions(form.elements.payment, payments);
 renderCart();

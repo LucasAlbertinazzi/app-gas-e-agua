@@ -1,3 +1,5 @@
+import { createDeliveryDemo, localDate } from "./delivery-demo.mjs";
+
 export const products = Object.freeze([
   Object.freeze({ id: "gas", name: "Gás de cozinha", size: "13 kg", cents: 10500 }),
   Object.freeze({ id: "agua", name: "Água mineral", size: "20 litros", cents: 1600 }),
@@ -84,7 +86,7 @@ function seedOrder(id, name, region, cart, status) {
   };
 }
 
-export function createDemoStore() {
+export function createDemoStore(today = localDate()) {
   const orders = [
     seedOrder(1048, "Cliente Demo 03", regions[1], { gas: 1 }, "Em rota"),
     seedOrder(1047, "Cliente Demo 02", regions[0], { agua: 2 }, "Recebido"),
@@ -94,6 +96,7 @@ export function createDemoStore() {
   const placedIds = new Set();
   let nextId = 1049;
   return {
+    staff: createDeliveryDemo(orders, today),
     list(status = "") {
       return orders.filter((order) => !status || order.status === status).map((order) => ({ ...order }));
     },
