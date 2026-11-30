@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça a proposta de site da distribuidora App Gás e Agua, seu catálogo, atendimento e regiões de entrega.">
+  <meta name="theme-color" content="#123d32">
+  <title>App Gás e Agua · Site da distribuidora</title>
+  <link rel="icon" href="./assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.mjs"></script>
+</head>
+<body class="company-page">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="company-preview">
+    <div class="wrap">
+      <span>Demonstração do site da distribuidora</span>
+      <a href="./#site">Voltar à apresentação</a>
+    </div>
+  </div>
+
+  <header class="page-header">
+    <div class="wrap company-header">
+      <a class="brand" href="#inicio" aria-label="App Gás e Agua, início">
+        <span class="brand-mark" data-icon="brand" aria-hidden="true"></span><span>App Gás e Agua</span>
+      </a>
+      <nav class="company-nav" aria-label="Navegação do site">
+        <a href="#empresa">A empresa</a><a href="#produtos">Produtos</a><a href="#parceiros">Parceiros</a><a href="#localizacao">Localização</a>
+      </nav>
+      <a class="button company-accent company-header-action" href="#produtos">Ver catálogo</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="wrap company-hero" id="inicio" aria-labelledby="company-hero-title">
+      <div>
+        <h1 id="company-hero-title">Gás e água para o dia a dia.</h1>
+        <p>Conheça a distribuidora, consulte os produtos e veja como funciona a entrega na sua região.</p>
+        <div class="actions">
+          <a class="button" href="#empresa">Conhecer a empresa</a>
+          <a class="button button-outline" href="#produtos">Ver produtos</a>
+        </div>
+      </div>
+      <figure class="company-hero-media">
+        <img src="./assets/produtos.webp" alt="Galão azul de água e botijão verde de gás sobre uma bancada de pedra" width="1448" height="1086" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="company-section company-section-border" id="empresa" aria-labelledby="company-title">
+      <div class="wrap company-about-layout">
+        <div class="company-about">
+          <h2 id="company-title">Conheça a operação</h2>
+          <p>A proposta da distribuidora é facilitar a compra de gás de cozinha e água mineral para a rotina de casas e pequenos negócios.</p>
+          <p>O catálogo, as informações de entrega e o atendimento ficam reunidos em um só lugar, do primeiro contato à confirmação do pedido.</p>
+          <figure class="company-photo">
+            <img src="./assets/operacao.webp" alt="Ilustração de uma área de distribuição com botijões verdes e galões azuis organizados" width="1050" height="700" loading="lazy">
+            <figcaption>Imagem ilustrativa da operação.</figcaption>
+          </figure>
+        </div>
+        <div class="company-quality" id="qualidade">
+          <h3>Qualidade no serviço</h3>
+          <p>Práticas previstas para a operação.</p>
+          <ul>
+            <li><span data-icon="check" aria-hidden="true"></span><div><strong>Clareza no pedido</strong><p>Conferir produtos, endereço, valor e forma de pagamento antes de enviar.</p></div></li>
+            <li><span data-icon="box" aria-hidden="true"></span><div><strong>Conferência na entrega</strong><p>Orientar a equipe a separar os itens do pedido e conferir a entrega com o cliente.</p></div></li>
+            <li><span data-icon="message" aria-hidden="true"></span><div><strong>Apoio no atendimento</strong><p>Ter um canal para confirmar pedidos e tratar dúvidas, mudanças e ocorrências.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="company-section company-section-border" id="produtos" aria-labelledby="company-catalog-title">
+      <div class="wrap">
+        <div class="company-section-head">
+          <h2 id="company-catalog-title">Produtos em destaque</h2>
+          <p>Catálogo e valores ilustrativos.</p>
+        </div>
+        <div class="company-products" id="company-products"></div>
+        <noscript><p>Ative o JavaScript para consultar o catálogo interativo da demonstração.</p></noscript>
+      </div>
+    </section>
+
+    <section class="company-section company-partners company-section-border" id="parceiros" aria-labelledby="company-partners-title">
+      <div class="wrap company-split">
+        <div class="company-section-head">
+          <h2 id="company-partners-title">Parceiros</h2>
+          <p>Esta área apresentará as marcas e os fornecedores confirmados pela distribuidora.</p>
+        </div>
+        <ul class="company-partner-list">
+          <li><span class="icon-surface" data-icon="box" aria-hidden="true"></span><div><strong>Fornecimento de gás</strong><p>Marca e fornecedor a confirmar.</p></div></li>
+          <li><span class="icon-surface" data-icon="droplet" aria-hidden="true"></span><div><strong>Fornecimento de água</strong><p>Marca e fornecedor a confirmar.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="company-section company-section-border" id="localizacao" aria-labelledby="company-location-title">
+      <div class="wrap company-split">
+        <div>
+          <div class="company-section-head">
+            <h2 id="company-location-title">Localização e entrega</h2>
+            <p>Consulte uma área de exemplo para ver como a cobertura será apresentada no site.</p>
+          </div>
+          <dl class="company-location-details">
+            <div><dt>Endereço da distribuidora</dt><dd>A confirmar</dd></div>
+            <div><dt>Horários de atendimento</dt><dd>A confirmar</dd></div>
+            <div><dt>Canal de atendimento</dt><dd>A confirmar</dd></div>
+          </dl>
+        </div>
+        <form class="company-area" id="company-area">
+          <h3>Seu bairro está na área?</h3>
+          <p>Teste a consulta com bairros de demonstração.</p>
+          <label for="company-neighborhood">Bairro</label>
+          <select id="company-neighborhood" name="bairro" required>
+            <option value="">Selecione um bairro</option>
+            <option value="outro">Outro bairro</option>
+          </select>
+          <button class="button company-accent" type="submit">Consultar bairro</button>
+          <p class="company-area-result" id="company-area-result" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="company-section company-section-border" id="duvidas" aria-labelledby="company-faq-title">
+      <div class="wrap company-split">
+        <div class="company-section-head">
+          <h2 id="company-faq-title">Dúvidas frequentes</h2>
+          <p>Entenda como funciona a prévia do serviço.</p>
+        </div>
+        <div class="company-faq">
+          <details><summary>Como faço um pedido?</summary><p>Escolha um produto no catálogo e abra o app de demonstração. Nele você informa os dados de entrega e revisa o pedido.</p></details>
+          <details><summary>Como consulto a área de entrega?</summary><p>O campo <a href="#localizacao">Consultar bairro</a> indica a cobertura de exemplo. A lista oficial será definida pela distribuidora.</p></details>
+          <details><summary>Quais são as formas de pagamento?</summary><p>Na demonstração, é possível escolher Pix, cartão ou dinheiro na entrega. Os meios oficiais ainda serão confirmados.</p></details>
+          <details><summary>Onde encontro o endereço e o contato?</summary><p>O endereço, o horário e o canal oficial serão publicados na seção <a href="#localizacao">Localização e entrega</a> após a confirmação dos dados.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="company-close" aria-labelledby="company-close-title">
+      <div class="wrap">
+        <div><h2 id="company-close-title">Veja como é pedir pelo app</h2><p>Simule a compra com os dados do catálogo de exemplo.</p></div>
+        <a class="button company-accent" href="./#app">Experimentar o app <span data-icon="arrow" aria-hidden="true"></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer company-footer">
+    <div class="wrap">
+      <a class="company-footer-brand" href="#inicio"><span data-icon="brand" aria-hidden="true"></span> App Gás e Agua</a>
+      <nav aria-label="Links do rodapé"><a href="#empresa">A empresa</a><a href="#localizacao">Localização</a><a href="#duvidas">Dúvidas</a></nav>
+      <span>Desenvolvido pela Nevuma Tech</span>
+    </div>
+  </footer>
+</body>
+</html>

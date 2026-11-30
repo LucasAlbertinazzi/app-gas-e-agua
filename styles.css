@@ -245,3 +245,5 @@ input, select { min-width: 0; padding: .55rem .56rem; border: 1px solid #a9b8ac;
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.store-bar nav { flex-wrap: wrap; }

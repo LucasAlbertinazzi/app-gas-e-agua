@@ -21,6 +21,12 @@ export const managementModules = [
   { title: "Controle de combustível", summary: "Acompanhe os custos dos veículos usados para entregar os pedidos.", examples: ["Valor, litros e quilometragem", "Abastecimentos agrupados por veículo"] },
 ];
 
+export function productFromSearch(search) {
+  const ids = new URLSearchParams(search).getAll("produto");
+  if (ids.length !== 1) return null;
+  return products.find((product) => product.id === ids[0])?.id ?? null;
+}
+
 export function changeQuantity(cart, productId, delta) {
   if (!products.some((product) => product.id === productId) || !Number.isInteger(delta)) return cart;
   const amount = Math.min(maxQuantity, Math.max(0, (cart[productId] ?? 0) + delta));

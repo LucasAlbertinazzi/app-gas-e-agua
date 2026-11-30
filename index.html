@@ -6,6 +6,7 @@
   <meta name="description" content="Apresentação navegável do App Gás e Agua, com aplicativo, painel administrativo e site da distribuidora.">
   <meta name="theme-color" content="#123d32">
   <title>App Gás e Agua · Proposta digital</title>
+  <link rel="icon" href="./assets/marca.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -42,7 +43,7 @@
       <h2 id="frentes-title" class="sr-only">Frentes do projeto</h2>
       <a href="#app"><span class="icon-surface" data-icon="phone" aria-hidden="true"></span><span><strong>Aplicativo</strong><small>Pedidos pelo Android e iOS</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
       <a href="#painel"><span class="icon-surface" data-icon="grid" aria-hidden="true"></span><span><strong>Painel administrativo</strong><small>Atendimento e acompanhamento</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
-      <a href="#site"><span class="icon-surface" data-icon="globe" aria-hidden="true"></span><span><strong>Site da distribuidora</strong><small>Produtos e regiões de entrega</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+      <a href="#site"><span class="icon-surface" data-icon="globe" aria-hidden="true"></span><span><strong>Site da distribuidora</strong><small>Empresa, produtos e área de entrega</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
     </section>
 
     <section class="app-section section-pad" id="app" aria-labelledby="app-title">
@@ -134,16 +135,16 @@
 
     <section class="site-section section-pad" id="site" aria-labelledby="site-title">
       <div class="wrap">
-        <div class="section-heading"><div><h2 id="site-title">Site da distribuidora</h2><p>Catálogo público e informações para quem quer comprar.</p></div></div>
+        <div class="section-heading"><div><h2 id="site-title">Site da distribuidora</h2><p>Conheça a operação, o catálogo, os parceiros e as informações de entrega em uma prévia navegável.</p></div><a class="button" href="./site.html">Abrir o site completo <span data-icon="arrow" aria-hidden="true"></span></a></div>
         <div class="storefront">
           <div class="store-bar">
             <strong><span data-icon="brand" aria-hidden="true"></span> App Gás e Agua</strong>
-            <nav aria-label="Prévia do site da distribuidora"><a href="#produtos-site">Produtos</a><a href="#bairros-site">Regiões de entrega</a><a href="#app">Atendimento</a></nav>
+            <nav aria-label="Prévia do site da distribuidora"><a href="./site.html#empresa">A empresa</a><a href="#produtos-site">Produtos</a><a href="#bairros-site">Regiões de entrega</a><a href="#app">Atendimento</a></nav>
           </div>
           <div class="store-body">
             <div class="store-copy">
               <h3>Entrega na sua região</h3>
-              <p>Confira os produtos e siga para o app para montar seu pedido.</p>
+              <p>Confira os produtos ou abra o site completo para conhecer a empresa e o atendimento.</p>
               <div id="bairros-site" class="store-regions">
                 <span class="icon-surface" data-icon="map" aria-hidden="true"></span>
                 <div><strong>Bairros de exemplo</strong><p>Centro, Jardim das Flores e Vila Nova.</p></div>
