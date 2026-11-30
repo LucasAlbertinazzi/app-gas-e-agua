@@ -48,16 +48,18 @@ export function reviewOrder(cart, details) {
   const { items, total } = getCart(cart);
   const name = String(details.name ?? "").trim();
   const address = String(details.address ?? "").trim();
+  const locality = String(details.locality ?? "").trim();
   const { region, payment } = details;
 
   if (items.length === 0) throw new Error("Adicione um produto ao carrinho.");
   if (name.length < 2 || name.length > 60) throw new Error("Informe um nome entre 2 e 60 caracteres.");
   if (address.length < 4 || address.length > 100) throw new Error("Informe o endereço e o número da entrega.");
+  if (locality.length > 60) throw new Error("Informe cidade, UF ou CEP em até 60 caracteres.");
   if (!regions.includes(region)) throw new Error("Selecione um bairro atendido.");
   if (!payments.includes(payment)) throw new Error("Selecione uma forma de pagamento disponível.");
 
   return Object.freeze({
-    name, address, region, payment, total,
+    name, address, locality, region, payment, total,
     items: Object.freeze(items.map(Object.freeze)),
   });
 }
@@ -75,21 +77,22 @@ export function orderMessage(order) {
     `Nome: ${order.name}`,
     `Endereço: ${order.address}`,
     `Bairro: ${order.region}`,
+    ...(order.locality ? [`Cidade/UF ou CEP: ${order.locality}`] : []),
     `Pagamento: ${order.payment}`,
   ].join("\n");
 }
 
-function seedOrder(id, name, region, cart, status) {
+function seedOrder(id, name, region, cart, status, address = "Rua Exemplo, 120", locality = "") {
   return {
     id, status,
-    ...reviewOrder(cart, { name, region, address: "Rua Exemplo, 120", payment: payments[0] }),
+    ...reviewOrder(cart, { name, region, address, locality, payment: payments[0] }),
   };
 }
 
 export function createDemoStore(today = localDate()) {
   const orders = [
-    seedOrder(1048, "Cliente Demo 03", regions[1], { gas: 1 }, "Em rota"),
-    seedOrder(1047, "Cliente Demo 02", regions[0], { agua: 2 }, "Recebido"),
+    seedOrder(1048, "Cliente Demo 03", regions[0], { gas: 1 }, "Em rota", "Praça da Sé", "São Paulo - SP"),
+    seedOrder(1047, "Cliente Demo 02", regions[0], { agua: 2 }, "Recebido", "Praça Pátio do Colégio, 2", "São Paulo - SP"),
     seedOrder(1046, "Cliente Demo 01", regions[2], { gas: 1, agua: 1 }, "Entregue"),
   ];
   const submitted = new WeakMap();

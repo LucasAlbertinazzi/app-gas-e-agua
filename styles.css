@@ -340,3 +340,12 @@ input, select { min-width: 0; padding: .55rem .56rem; border: 1px solid #a9b8ac;
   .phone-footer { padding-inline: .4rem; gap: .26rem; }
   .phone-footer button { flex-direction: column; gap: .12rem; padding: .29rem .12rem; font-size: .73rem; line-height: 1.2; }
 }
+
+.form-optional { color: var(--muted); font-weight: 500; }
+.staff-map-route { background: #e8f3cc; border: 1px solid #cad89d; border-radius: 9px; padding: .55rem .65rem; }
+.staff-map-route > strong { color: var(--green-deep); font-size: .9rem; }
+.staff-map-route > p { color: var(--muted); font-size: .78rem; margin: .12rem 0 .38rem; }
+.staff-map-route > .error { color: #89322b; }
+.staff-route-links { display: flex; flex-wrap: wrap; gap: .36rem; }
+.staff-map-link { min-height: 39px; padding: .43rem .58rem; font-size: .8rem; justify-self: start; }
+.staff-stop > .staff-map-link { margin-top: .27rem; }

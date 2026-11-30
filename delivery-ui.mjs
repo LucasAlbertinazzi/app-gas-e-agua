@@ -1,5 +1,6 @@
 import { localDate, sampleEmployee } from "./delivery-demo.mjs";
 import { orderItemsText } from "./demo.mjs";
+import { deliveryDestination, deliveryRouteLinks, mapsDirections } from "./maps.mjs";
 
 export function mountDeliveryPreview(store, element, refreshOrders) {
   const get = (id) => document.getElementById(id);
@@ -24,6 +25,37 @@ export function mountDeliveryPreview(store, element, refreshOrders) {
     notice.classList.toggle("error", error);
   }
 
+  function mapsLink(text, href, className) {
+    const link = element("a", text, className);
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  function renderRoute(orders) {
+    const panel = get("staff-map-route");
+    const { legs, skipped } = deliveryRouteLinks(orders);
+    const showRoute = legs.length > 1 || (legs[0]?.stops ?? 0) > 1;
+    panel.hidden = !showRoute && skipped === 0;
+    panel.replaceChildren();
+    if (panel.hidden) return;
+    panel.append(element("strong", "Rota das entregas"));
+    if (showRoute) {
+      panel.append(element("p", "Abre as paradas pendentes na ordem definida pelo painel."));
+      const buttons = element("div", undefined, "staff-route-links");
+      const multiple = legs.length > 1;
+      legs.forEach(({ href, stops }, index) => {
+        const label = multiple
+          ? `Abrir trecho ${index + 1} · ${stops} ${stops === 1 ? "parada" : "paradas"}`
+          : "Abrir rota no Google Maps";
+        buttons.append(mapsLink(label, href, "button phone-accent staff-map-link"));
+      });
+      panel.append(buttons);
+    }
+    if (skipped) panel.append(element("p", "Confira os endereços das paradas sem link para o mapa.", "error"));
+  }
+
   function renderStaff() {
     const previousSession = token;
     const employee = staff.session(token);
@@ -33,11 +65,13 @@ export function mountDeliveryPreview(store, element, refreshOrders) {
     const stops = get("staff-stops");
     stops.replaceChildren();
     if (!employee) {
+      renderRoute([]);
       if (previousSession) message("staff-login-error", "O acesso foi desativado pelo administrador.", true);
       return;
     }
     get("staff-name").textContent = employee.name;
     const list = staff.agenda(token, staffDay.value);
+    renderRoute(list);
     if (!list.length) {
       stops.append(element("p", "Nenhuma entrega atribuída para esta data.", "staff-empty"));
       return;
@@ -68,8 +102,16 @@ export function mountDeliveryPreview(store, element, refreshOrders) {
     const status = element("span", order.status, "history-status");
     status.dataset.status = order.status;
     header.append(element("h4", `Parada ${order.position} · Pedido #${order.id}`), status);
-    const address = element("p", `${order.address} · ${order.region}`, "staff-address");
+    const address = element("p", [order.address, order.region, order.locality].filter(Boolean).join(" · "), "staff-address");
     card.append(header, address, element("p", orderItemsText(order.items)));
+    const href = mapsDirections([deliveryDestination(order)]);
+    if (href) {
+      const link = mapsLink("Abrir no Google Maps", href, "button button-outline staff-map-link");
+      link.setAttribute("aria-label", `Abrir pedido #${order.id} no Google Maps`);
+      card.append(link);
+    } else {
+      card.append(element("p", "Confira o endereço para abrir no mapa.", "error"));
+    }
     if (order.incident) card.append(element("p", `Ocorrência: ${order.incident}`, "staff-incident"));
     if (order.status === "Recebido" || order.status === "Em rota") {
       const actions = element("div", undefined, "staff-stop-actions");
@@ -169,7 +211,7 @@ export function mountDeliveryPreview(store, element, refreshOrders) {
       const route = element("div");
       route.append(
         element("strong", `${order.employee} · parada ${order.position} · #${order.id}`),
-        element("small", `${order.address} · ${order.region}`),
+        element("small", [order.address, order.region, order.locality].filter(Boolean).join(" · ")),
       );
       if (order.incident) route.append(element("small", `Ocorrência: ${order.incident}`));
       row.append(route, element("span", order.status, "dispatch-status"));

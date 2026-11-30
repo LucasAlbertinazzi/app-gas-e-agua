@@ -86,6 +86,7 @@
                 <div class="form-field"><label for="order-name">Nome</label><input id="order-name" name="name" required minlength="2" maxlength="60" placeholder="Ex.: Cliente Demo"></div>
                 <div class="form-field"><label for="order-address">Endereço e número</label><input id="order-address" name="address" required minlength="4" maxlength="100" placeholder="Ex.: Rua Exemplo, 120"></div>
                 <div class="form-field"><label for="order-region">Bairro</label><select id="order-region" name="region" required><option value="">Selecione</option></select></div>
+                <div class="form-field"><label for="order-locality">Cidade/UF ou CEP <span class="form-optional">(opcional)</span></label><input id="order-locality" name="locality" maxlength="60" placeholder="Ex.: São Paulo - SP"></div>
                 <div class="form-field"><label for="order-payment">Forma de pagamento</label><select id="order-payment" name="payment" required><option value="">Selecione</option></select></div>
                 <div class="form-buttons"><button class="text-button" type="button" id="fill-example">Preencher exemplo</button><button class="button" type="submit">Ver resumo</button></div>
                 <p id="checkout-error" class="error" role="alert" hidden></p>
@@ -142,6 +143,7 @@
                 </div>
                 <div class="form-field"><label for="staff-day">Data da agenda</label><input id="staff-day" type="date" required></div>
                 <p class="staff-notice" id="staff-action-message" role="status" hidden></p>
+                <div class="staff-map-route" id="staff-map-route" hidden></div>
                 <div class="staff-stop-list" id="staff-stops"></div>
               </div>
             </section>

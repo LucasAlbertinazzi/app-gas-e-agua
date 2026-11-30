@@ -194,7 +194,7 @@ function renderReview(order) {
   byId("review-delivery").replaceChildren(
     element("strong", "Entrega"),
     element("span", order.name),
-    element("span", `${order.address} · ${order.region}`),
+    element("span", [order.address, order.region, order.locality].filter(Boolean).join(" · ")),
     element("span", `Pagamento: ${order.payment}`),
   );
   byId("order-message").textContent = orderMessage(order);
@@ -295,7 +295,7 @@ function orderRow(order) {
   const details = element("details", undefined, "order-details");
   details.append(
     element("summary", "Ver entrega"),
-    element("p", order.address),
+    element("p", [order.address, order.locality].filter(Boolean).join(" · ")),
     element("p", order.payment),
   );
   client.append(details);
