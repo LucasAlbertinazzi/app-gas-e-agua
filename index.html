@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apresentação navegável do App Gás e Agua, com aplicativo, painel administrativo e site da distribuidora.">
+  <meta name="theme-color" content="#123d32">
+  <title>App Gás e Agua · Proposta digital</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="page-header">
+    <div class="wrap header-line">
+      <a class="brand" href="#inicio" aria-label="App Gás e Agua, início">
+        <span class="brand-mark" aria-hidden="true" data-icon="brand"></span><span>App Gás e Agua</span>
+      </a>
+      <nav aria-label="Frentes do projeto">
+        <a href="#app">Aplicativo</a><a href="#painel">Painel</a><a href="#site">Site</a><a href="#gestao">Gestão</a>
+      </nav>
+      <a class="button button-small button-outline header-action" href="#app">Experimentar</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Gás e água,<br>na porta de casa.</h1>
+        <p>Veja como seus clientes podem pedir pelo celular e como sua equipe acompanha cada entrega pelo painel.</p>
+        <div class="actions">
+          <a href="#app" class="button">Experimentar o app <span data-icon="arrow" aria-hidden="true"></span></a>
+          <a href="#frentes" class="button button-outline">Ver as frentes</a>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="./assets/produtos.webp" alt="Galão azul de água e botijão verde de gás sobre uma bancada de pedra" width="1448" height="1086" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="wrap overview" id="frentes" aria-labelledby="frentes-title">
+      <h2 id="frentes-title" class="sr-only">Frentes do projeto</h2>
+      <a href="#app"><span class="icon-surface" data-icon="phone" aria-hidden="true"></span><span><strong>Aplicativo</strong><small>Pedidos pelo Android e iOS</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+      <a href="#painel"><span class="icon-surface" data-icon="grid" aria-hidden="true"></span><span><strong>Painel administrativo</strong><small>Atendimento e acompanhamento</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+      <a href="#site"><span class="icon-surface" data-icon="globe" aria-hidden="true"></span><span><strong>Site da distribuidora</strong><small>Produtos e regiões de entrega</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+    </section>
+
+    <section class="app-section section-pad" id="app" aria-labelledby="app-title">
+      <div class="wrap app-layout">
+        <div class="app-copy">
+          <span class="section-label">Android e iOS</span>
+          <h2 id="app-title">Do catálogo ao pedido</h2>
+          <p>Escolha gás ou água, confira o total e veja como o pedido chega à equipe de atendimento.</p>
+          <ul class="feature-list">
+            <li><span data-icon="box" aria-hidden="true"></span><span><strong>Produtos e quantidades</strong><small>O total acompanha cada alteração no carrinho.</small></span></li>
+            <li><span data-icon="map" aria-hidden="true"></span><span><strong>Dados de entrega</strong><small>Nome, endereço, bairro e forma de pagamento.</small></span></li>
+            <li><span data-icon="message" aria-hidden="true"></span><span><strong>Resumo para WhatsApp</strong><small>O envio é simulado aqui e gera um pedido no painel.</small></span></li>
+          </ul>
+        </div>
+        <div class="phone-shell">
+          <div class="phone-header"><span class="brand-mark" data-icon="brand" aria-hidden="true"></span><strong>App Gás e Agua</strong><span data-icon="bag" aria-hidden="true"></span></div>
+          <div class="phone-screen">
+            <div id="catalogo-app">
+              <div class="delivery-note"><span data-icon="map" aria-hidden="true"></span> Entrega local <span>Prévia do app</span></div>
+              <div class="phone-content">
+                <h3>Comprar agora</h3>
+                <p>Escolha o que você precisa.</p>
+                <div id="app-products" class="app-products"></div>
+                <button id="go-checkout" class="button checkout-button" type="button" disabled><span>Revisar pedido</span><strong id="cart-total" aria-live="polite">R$ 0,00</strong></button>
+              </div>
+            </div>
+            <div id="checkout-step" class="phone-content" hidden>
+              <button class="text-button" type="button" data-back-to-catalog>← Voltar ao catálogo</button>
+              <h3 id="checkout-title" tabindex="-1">Dados de entrega</h3>
+              <p>Use os dados de exemplo para testar.</p>
+              <form id="checkout-form" class="checkout-form">
+                <div class="form-field"><label for="order-name">Nome</label><input id="order-name" name="name" required minlength="2" maxlength="60" placeholder="Ex.: Cliente Demo"></div>
+                <div class="form-field"><label for="order-address">Endereço e número</label><input id="order-address" name="address" required minlength="4" maxlength="100" placeholder="Ex.: Rua Exemplo, 120"></div>
+                <div class="form-field"><label for="order-region">Bairro</label><select id="order-region" name="region" required><option value="">Selecione</option></select></div>
+                <div class="form-field"><label for="order-payment">Forma de pagamento</label><select id="order-payment" name="payment" required><option value="">Selecione</option></select></div>
+                <div class="form-buttons"><button class="text-button" type="button" id="fill-example">Preencher exemplo</button><button class="button" type="submit">Ver resumo</button></div>
+                <p id="checkout-error" class="error" role="alert" hidden></p>
+              </form>
+            </div>
+            <div id="review-step" class="phone-content" hidden>
+              <button class="text-button" type="button" id="edit-order">← Editar dados</button>
+              <h3 id="review-title" tabindex="-1">Resumo do pedido</h3>
+              <pre id="order-message" class="message-preview"></pre>
+              <button class="button stretch" id="submit-order" type="button">Simular envio pelo WhatsApp</button>
+            </div>
+            <div id="success-step" class="phone-content success" hidden>
+              <span class="icon-surface" data-icon="check" aria-hidden="true"></span>
+              <h3 id="success-title" tabindex="-1">Pedido registrado</h3>
+              <p id="success-copy"></p>
+              <a href="#painel" class="button stretch">Encontrar no painel</a>
+              <button type="button" data-back-to-catalog class="text-button">Fazer outro pedido</button>
+            </div>
+          </div>
+          <div class="phone-footer"><span data-icon="bag" aria-hidden="true"></span> Catálogo e pedidos</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section-pad" id="painel" aria-labelledby="admin-title">
+      <div class="section-heading"><div><h2 id="admin-title">Painel administrativo</h2><p>Veja o que chegou, o que está em rota e o que já foi entregue.</p></div><span class="demo-label">Dados de demonstração</span></div>
+      <div class="admin-shell">
+        <aside class="admin-rail" aria-label="Navegação do painel">
+          <strong><span data-icon="grid" aria-hidden="true"></span> Operação</strong>
+          <button type="button" data-admin-view="orders" aria-pressed="true"><span data-icon="bag" aria-hidden="true"></span> Pedidos</button>
+          <button type="button" data-admin-view="catalog" aria-pressed="false"><span data-icon="box" aria-hidden="true"></span> Catálogo</button>
+        </aside>
+        <div class="admin-main">
+          <div id="orders-view">
+            <div id="admin-metrics" class="metrics" aria-label="Totais dos pedidos"></div>
+            <div class="orders-head"><h3>Pedidos de entrega</h3><label>Status <select id="status-filter"><option value="">Todos</option></select></label></div>
+            <p id="highlight-order" class="highlight" role="status" hidden></p>
+            <div class="table-wrap">
+              <table class="orders-table">
+                <caption class="sr-only">Pedidos de demonstração e respectivos status</caption>
+                <thead><tr><th scope="col">Pedido</th><th scope="col">Cliente e bairro</th><th scope="col">Produtos</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+                <tbody id="orders-list"></tbody>
+              </table>
+            </div>
+            <p id="orders-empty" class="empty" hidden>Nenhum pedido com esse status.</p>
+          </div>
+          <div id="admin-catalog-view" hidden>
+            <h3>Catálogo de produtos</h3>
+            <p>Itens disponíveis nesta demonstração.</p>
+            <ul id="admin-products" class="admin-products"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section section-pad" id="site" aria-labelledby="site-title">
+      <div class="wrap">
+        <div class="section-heading"><div><h2 id="site-title">Site da distribuidora</h2><p>Catálogo público e informações para quem quer comprar.</p></div></div>
+        <div class="storefront">
+          <div class="store-bar">
+            <strong><span data-icon="brand" aria-hidden="true"></span> App Gás e Agua</strong>
+            <nav aria-label="Prévia do site da distribuidora"><a href="#produtos-site">Produtos</a><a href="#bairros-site">Regiões de entrega</a><a href="#app">Atendimento</a></nav>
+          </div>
+          <div class="store-body">
+            <div class="store-copy">
+              <h3>Entrega na sua região</h3>
+              <p>Confira os produtos e siga para o app para montar seu pedido.</p>
+              <div id="bairros-site" class="store-regions">
+                <span class="icon-surface" data-icon="map" aria-hidden="true"></span>
+                <div><strong>Bairros de exemplo</strong><p>Centro, Jardim das Flores e Vila Nova.</p></div>
+              </div>
+            </div>
+            <div class="store-products" id="produtos-site"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section-pad management" id="gestao" aria-labelledby="management-title">
+      <div class="section-heading"><div><span class="section-label">Segunda etapa</span><h2 id="management-title">Gestão da operação</h2><p>Explore o que cada módulo pode acompanhar no dia a dia da distribuidora.</p></div></div>
+      <div class="management-grid">
+        <div class="module-list" id="management-options" aria-label="Módulos de gestão"></div>
+        <div id="management-detail" class="management-detail" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="wrap footer-line"><strong>App Gás e Agua</strong><p>Preços, bairros e pedidos fictícios para demonstração.</p><span>Desenvolvido pela Nevuma Tech</span></div>
+  </footer>
+</body>
+</html>
