@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Apresentação navegável do App Gás e Agua, com aplicativo, painel administrativo e site da distribuidora.">
-  <meta name="theme-color" content="#123d32">
-  <title>App Gás e Agua · Proposta digital</title>
-  <link rel="icon" href="./assets/marca.svg" type="image/svg+xml">
+  <meta name="description" content="Acompanhe a implantação da Binho Gás e Água, do site e aplicativo ao painel, às entregas e ao programa de fidelidade.">
+  <meta name="theme-color" content="#142994">
+  <title>Binho Gás e Água · Acompanhamento do projeto</title>
+  <link rel="icon" href="./assets/logo-binho.jpeg" type="image/jpeg">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -14,36 +14,50 @@
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="page-header">
     <div class="wrap header-line">
-      <a class="brand" href="#inicio" aria-label="App Gás e Agua, início">
-        <span class="brand-mark" aria-hidden="true" data-icon="brand"></span><span>App Gás e Agua</span>
+      <a class="brand" href="#inicio" aria-label="Binho Gás e Água, início">
+        <img class="brand-mark" src="./assets/logo-binho.jpeg" alt="" width="32" height="32"><span>Binho Gás e Água</span>
       </a>
       <nav aria-label="Frentes do projeto">
-        <a href="#app">Aplicativo</a><a href="#painel">Painel</a><a href="#site">Site</a><a href="#gestao">Gestão</a>
+        <a href="#cronograma">Cronograma</a><a href="#app">App</a><a href="#painel">Painel</a><a href="#site">Site</a><a href="#fidelidade">Fidelidade</a>
       </nav>
-      <a class="button button-small button-outline header-action" href="#app">Experimentar</a>
+      <a class="button button-small button-outline header-action" href="https://binhogaseagua.com.br/">Site oficial</a>
     </div>
   </header>
 
   <main id="conteudo">
     <section class="hero wrap" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Gás e água,<br>na porta de casa.</h1>
-        <p>Veja como seus clientes podem pedir pelo celular e como sua equipe acompanha cada entrega pelo painel.</p>
+        <h1 id="hero-title">O piloto da Binho Gás e Água</h1>
+        <p>Acompanhe o desenvolvimento e experimente o caminho do pedido pelo app até a entrega.</p>
         <div class="actions">
-          <a href="#app" class="button">Experimentar o app <span data-icon="arrow" aria-hidden="true"></span></a>
-          <a href="#frentes" class="button button-outline">Ver as frentes</a>
+          <a href="#cronograma" class="button">Ver cronograma <span data-icon="arrow" aria-hidden="true"></span></a>
+          <a href="#app" class="button button-outline">Experimentar o app</a>
         </div>
       </div>
       <figure class="hero-media">
-        <img src="./assets/produtos.webp" alt="Galão azul de água e botijão verde de gás sobre uma bancada de pedra" width="1448" height="1086" fetchpriority="high">
+        <img src="./assets/loja-binho.webp" alt="Ilustração de botijão azul e galão de água em frente a um comércio" width="1448" height="1086" fetchpriority="high">
       </figure>
     </section>
 
     <section class="wrap overview" id="frentes" aria-labelledby="frentes-title">
       <h2 id="frentes-title" class="sr-only">Frentes do projeto</h2>
-      <a href="#app"><span class="icon-surface" data-icon="phone" aria-hidden="true"></span><span><strong>Aplicativo</strong><small>Pedidos pelo Android e iOS</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
-      <a href="#painel"><span class="icon-surface" data-icon="grid" aria-hidden="true"></span><span><strong>Painel administrativo</strong><small>Atendimento e acompanhamento</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
-      <a href="#site"><span class="icon-surface" data-icon="globe" aria-hidden="true"></span><span><strong>Site da distribuidora</strong><small>Empresa, produtos e área de entrega</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+      <a href="#app"><span class="icon-surface" data-icon="phone" aria-hidden="true"></span><span><strong>Aplicativo</strong><small>Android testado · iOS em preparação</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+      <a href="#painel"><span class="icon-surface" data-icon="grid" aria-hidden="true"></span><span><strong>Painel administrativo</strong><small>Pedidos, estoque, entregas e avisos</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+      <a href="#site"><span class="icon-surface" data-icon="globe" aria-hidden="true"></span><span><strong>Site da loja</strong><small>Site institucional no ar · 13 produtos</small></span><span class="overview-arrow" data-icon="arrow" aria-hidden="true"></span></a>
+    </section>
+
+    <section class="wrap section-pad roadmap" id="cronograma" aria-labelledby="roadmap-title">
+      <div class="section-heading">
+        <div><h2 id="roadmap-title">Linha do tempo e metas</h2><p>Estamos na homologação do piloto. O site institucional está no ar e os pedidos públicos aguardam os dados da loja e o teste acompanhado.</p></div>
+      </div>
+      <ol class="milestones">
+        <li data-state="done"><div><span class="milestone-state">Concluído</span><time datetime="2026-11-30">30 nov. 2026</time></div><h3>Da ideia à demonstração</h3><p>Primeiras jornadas do site, app e painel, com dados fictícios para experimentar.</p></li>
+        <li data-state="done"><div><span class="milestone-state">Concluído</span><time datetime="2026-12-07">7 dez. 2026</time></div><h3>Site oficial e operação conectada</h3><p>Catálogo de 13 produtos com fotos, site no ar e painel conectado ao estoque e às entregas.</p></li>
+        <li data-state="done"><div><span class="milestone-state">Validado em teste</span><time datetime="2026-12-08">8 dez. 2026</time></div><h3>Pedidos e notificações</h3><p>Pedido do site chegou ao painel e o cancelamento devolveu o estoque. Pedido Android percorreu a entrega e o celular recebeu avisos com o app em segundo plano.</p></li>
+        <li data-state="current"><div><span class="milestone-state">Etapa atual</span></div><h3>Preparar a abertura do piloto</h3><p>Cadastro e banners de fidelidade testados no Android. A próxima meta é confirmar preços, estoque inicial, cobertura, taxa, horários, pagamentos e equipe.</p></li>
+        <li data-state="next"><div><span class="milestone-state">Próximo marco</span></div><h3>Dois pedidos acompanhados</h3><p>Concluir um pedido pelo site e outro pelo Android com o Binho, conferindo aviso no computador, atribuição, Maps, estoque e cancelamento. Com o aceite, abrir os pedidos ao público.</p></li>
+        <li data-state="next"><div><span class="milestone-state">Etapas seguintes</span></div><h3>Ampliar o piloto</h3><p>Validar recuperação de senha, aprovar a primeira recompensa, testar o iPhone e preparar as lojas. Revisar o primeiro ciclo de vendas antes de avançar para caixa, fiado, contas e combustível.</p></li>
+      </ol>
     </section>
 
     <section class="app-section section-pad" id="app" aria-labelledby="app-title">
@@ -51,7 +65,7 @@
         <div class="app-copy">
           <span class="section-label">Android e iOS</span>
           <h2 id="app-title">Pedir gás e água pelo celular</h2>
-          <p>Experimente a jornada do cliente, da escolha do produto ao acompanhamento da entrega.</p>
+          <p>A demonstração usa dados fictícios. No Android de teste, a compra como visitante e a entrega já foram validadas. A distribuição nas lojas ainda está em preparação.</p>
           <button id="start-app-demo" class="button button-outline app-start" type="button">Experimentar o aplicativo <span data-icon="arrow" aria-hidden="true"></span></button>
           <ul class="feature-list">
             <li><span data-icon="box" aria-hidden="true"></span><span><strong>Monte o carrinho</strong><small>Escolha gás ou água e veja o total atualizar.</small></span></li>
@@ -60,7 +74,7 @@
           </ul>
         </div>
         <div class="phone-shell">
-          <div class="phone-header"><span class="brand-mark" data-icon="brand" aria-hidden="true"></span><strong>App Gás e Agua</strong><span class="phone-preview-label">Demonstração</span></div>
+          <div class="phone-header"><img class="brand-mark" src="./assets/logo-binho.jpeg" alt="" width="32" height="32"><strong>Binho Gás e Água</strong><span class="phone-preview-label">Demonstração</span></div>
           <div class="phone-screen">
             <ol class="checkout-progress" id="checkout-progress" aria-label="Etapas do pedido" hidden>
               <li data-checkout-index="0"><span aria-hidden="true">1</span>Entrega</li>
@@ -70,9 +84,10 @@
             <div id="catalogo-app">
               <div class="phone-hero">
                 <div><strong>Gás e água para sua casa.</strong><span>Consulte o catálogo de exemplo.</span></div>
-                <img src="./assets/produtos.webp" alt="" width="1448" height="1086" loading="lazy">
+                <img src="./assets/loja-binho.webp" alt="" width="1448" height="1086" loading="lazy">
               </div>
               <div class="phone-content">
+                <a href="#fidelidade" class="phone-loyalty"><strong>Programa de fidelidade</strong><span>Conheça os benefícios e veja como participar.</span></a>
                 <h3 id="app-catalog-heading" tabindex="-1">Comprar agora</h3>
                 <div id="app-products" class="app-products"></div>
                 <button id="go-checkout" class="button checkout-button" type="button" disabled><span>Revisar pedido</span><strong id="cart-total" aria-live="polite">R$ 0,00</strong></button>
@@ -229,16 +244,16 @@
 
     <section class="site-section section-pad" id="site" aria-labelledby="site-title">
       <div class="wrap">
-        <div class="section-heading"><div><h2 id="site-title">Site da distribuidora</h2><p>Conheça a operação, o catálogo, os parceiros e as informações de entrega em uma prévia navegável.</p></div><a class="button" href="./site.html">Abrir o site completo <span data-icon="arrow" aria-hidden="true"></span></a></div>
+        <div class="section-heading"><div><h2 id="site-title">Site da loja</h2><p>O site institucional já apresenta a empresa e o catálogo de 13 produtos. A abertura de pedidos depende dos dados comerciais da loja.</p></div><a class="button" href="https://binhogaseagua.com.br/">Abrir o site oficial <span data-icon="arrow" aria-hidden="true"></span></a></div>
         <div class="storefront">
           <div class="store-bar">
-            <strong><span data-icon="brand" aria-hidden="true"></span> App Gás e Agua</strong>
-            <nav aria-label="Prévia do site da distribuidora"><a href="./site.html#empresa">A empresa</a><a href="#produtos-site">Produtos</a><a href="#bairros-site">Regiões de entrega</a><a href="#app">Atendimento</a></nav>
+            <strong><span data-icon="brand" aria-hidden="true"></span> Binho Gás e Água</strong>
+            <nav aria-label="Prévia do site da loja"><a href="./site.html#empresa">Prévia institucional</a><a href="#produtos-site">Produtos</a><a href="#bairros-site">Regiões de entrega</a><a href="#app">Atendimento</a></nav>
           </div>
           <div class="store-body">
             <div class="store-copy">
               <h3>Entrega na sua região</h3>
-              <p>Confira os produtos ou abra o site completo para conhecer a empresa e o atendimento.</p>
+              <p>O site oficial tem o catálogo completo. Aqui você pode experimentar um pedido com exemplos de gás e água.</p>
               <div id="bairros-site" class="store-regions">
                 <span class="icon-surface" data-icon="map" aria-hidden="true"></span>
                 <div><strong>Bairros de exemplo</strong><p>Centro, Jardim das Flores e Vila Nova.</p></div>
@@ -250,8 +265,31 @@
       </div>
     </section>
 
+    <section class="loyalty-section section-pad" id="fidelidade" aria-labelledby="loyalty-title">
+      <div class="wrap loyalty-layout">
+        <div>
+          <h2 id="loyalty-title">Fidelidade que incentiva a próxima compra</h2>
+          <p>O cliente entra de graça com nome, e-mail e senha. Pode comprar como visitante quando quiser e entrar na conta para acumular unidades, acompanhar o saldo e usar recompensas.</p>
+          <details>
+            <summary>Como o programa funciona</summary>
+            <ul>
+              <li>As unidades contam depois da entrega. Compras de pedidos diferentes se somam quando feitas com a conta.</li>
+              <li>O lojista define o produto, a meta, a recompensa e os cupons pelo painel.</li>
+              <li>Cupom ou resgate usado em um pedido cancelado volta para a conta. A taxa de entrega segue as regras da loja.</li>
+            </ul>
+          </details>
+        </div>
+        <article class="loyalty-example" aria-label="Exemplo de recompensa">
+          <span>Exemplo do piloto</span>
+          <strong>12 galões<br><em>+ 1 grátis</em></strong>
+          <p>Galão de 20 L. A oferta pública depende da aprovação e da configuração da loja.</p>
+          <p>O ganho para a loja vem das recompras. A meta é acompanhar se as vendas extras cobrem o custo dos benefícios.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="wrap section-pad management" id="gestao" aria-labelledby="management-title">
-      <div class="section-heading"><div><span class="section-label">Segunda etapa</span><h2 id="management-title">Gestão da operação</h2><p>Explore o que cada módulo pode acompanhar no dia a dia da distribuidora.</p></div></div>
+      <div class="section-heading"><div><span class="section-label">Segunda etapa</span><h2 id="management-title">Gestão da operação</h2><p>Estoque e preços já fazem parte do piloto. As prévias de caixa, fiado, contas e combustível mostram a etapa seguinte.</p></div></div>
       <div class="management-grid">
         <div class="module-list" id="management-options" aria-label="Módulos de gestão"></div>
         <div id="management-detail" class="management-detail" aria-live="polite"></div>
@@ -260,7 +298,7 @@
   </main>
 
   <footer class="page-footer">
-    <div class="wrap footer-line"><strong>App Gás e Agua</strong><p>Preços, bairros e pedidos fictícios para demonstração.</p><span>Desenvolvido pela Nevuma Tech</span></div>
+    <div class="wrap footer-line"><strong>Binho Gás e Água</strong><p>Preços, bairros e pedidos fictícios para demonstração.</p><span>Desenvolvido pela Nevuma Tech</span></div>
   </footer>
 </body>
 </html>
